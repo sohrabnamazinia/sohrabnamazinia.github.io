@@ -12,7 +12,7 @@ title                    : "Sohrab Namazi Nia"
 title_separator          : "-"
 name                     : &name "Sohrab Namazi Nia"
 description              : &description "CS PhD Candidate at NJIT"
-url                      : https://sohrabnamazinia.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : https://sohrabnia.com # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "sohrabnamazinia.github.io"
 
