@@ -562,7 +562,7 @@ html.pitchfs body>*:not(.pen){visibility:hidden!important}
  border-color:color-mix(in srgb,var(--n1) 34%,transparent)}
 .fb p{margin:0;font-size:13.2px;line-height:1.6;color:var(--ink)}
 footer{padding:92px 0 96px;text-align:center;border-top:1px solid var(--line)}
-footer h2{font:600 clamp(30px,5vw,58px)/1.04 Sora;letter-spacing:-.04em;margin:0 0 16px}
+footer h2{font:600 clamp(30px,5vw,58px)/1.04 Sora;letter-spacing:-.04em;margin:0 0 30px}
 footer h2 em{font-style:normal;background:linear-gradient(100deg,var(--n2),var(--n4));-webkit-background-clip:text;background-clip:text;color:transparent}
 footer p{color:var(--mute);max-width:52ch;margin:0 auto 30px}
 footer p.copy{margin:44px auto 0;max-width:70ch;font:500 10.6px/1.6 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--dim)}
@@ -698,7 +698,7 @@ footer p.copy{margin:44px auto 0;max-width:70ch;font:500 10.6px/1.6 'IBM Plex Mo
     <div class="flips" id="flips"></div>
   </div>
  </div></div></section>
-<footer id="contact"><h2>Let's <em>build</em> together!</h2><p id="fb"></p><div class="fl" id="fl"></div>
+<footer id="contact"><h2>Contact</h2><div class="fl" id="fl"></div>
 <p class="copy">&copy; 2026 Sohrab Namazi Nia</p></footer>
 </div></main>
 <script src="/assets/site/data.js?v=3"></script>
@@ -932,21 +932,43 @@ function drawMoon(ctx,m,dxu,dyu,lit){
   g.addColorStop(0,'rgb(214,208,198)'); g.addColorStop(Math.min(.95,.25+lit*.6),'rgb(120,116,110)'); g.addColorStop(1,'rgb(22,22,26)');
   ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,7);ctx.fillStyle=g;ctx.fill();
 }
-/* the star at the centre of the system: a soft corona and faint diffraction spikes */
-function drawStar(ctx,x,y,r){
-  const t=performance.now()/1000, pu=1+.035*Math.sin(t*1.1)+.02*Math.sin(t*2.7);
-  const g=ctx.createRadialGradient(x,y,r*.85,x,y,r*4.6*pu);
-  g.addColorStop(0,'rgba(255,240,205,.62)');g.addColorStop(.18,'rgba(255,214,150,.3)');
-  g.addColorStop(.45,'rgba(255,160,80,.09)');g.addColorStop(1,'rgba(255,120,40,0)');
-  ctx.beginPath();ctx.arc(x,y,r*4.6*pu,0,7);ctx.fillStyle=g;ctx.fill();
-  ctx.save();ctx.translate(x,y);ctx.rotate(.26+t*.01);ctx.globalCompositeOperation='lighter';
-  for(const [len,w,a] of [[r*5.2,1.1,.24],[r*3.4,.8,.16]]){
-    for(let k=0;k<(len>r*4?2:4);k++){ ctx.rotate(len>r*4?Math.PI/2:Math.PI/4);
-      const sg=ctx.createLinearGradient(-len,0,len,0);
-      sg.addColorStop(0,'rgba(255,230,190,0)');sg.addColorStop(.5,`rgba(255,240,215,${a})`);sg.addColorStop(1,'rgba(255,230,190,0)');
-      ctx.fillStyle=sg;ctx.fillRect(-len,-w/2,len*2,w); } }
-  ctx.restore();
-}
+/* the black hole at the centre of the system: a dark shadow, the thin ring of light bent around it, and a hot disc of gas
+   lying in the plane of the galaxy, brighter on the side that turns toward us. rx is the camera's pitch, so the disc
+   opens and closes as you look around; the far side of the disc shows as the arc bent over the shadow. */
+let holeTex=null, holeHalo=null, holeBuf=null, holeAt=-1, holeStill=false;
+function holeMake(){ const S=320, h=S/2, ri=.32; holeStill=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const mk=f=>{ const c=document.createElement('canvas'); c.width=c.height=S; const g=c.getContext('2d'), im=g.createImageData(S,S), d=im.data;
+    for(let y=0;y<S;y++) for(let x=0;x<S;x++){ const dx=(x+.5-h)/h, dy=(y+.5-h)/h, o=f(Math.hypot(dx,dy),Math.atan2(dy,dx)), i=(y*S+x)*4;
+      if(o){ d[i]=o[0]; d[i+1]=o[1]; d[i+2]=o[2]; d[i+3]=o[3]; } }
+    g.putImageData(im,0,0); return c; };
+  const hs=i=>{ const s=Math.sin(i*127.1+11.7)*43758.5453; return s-Math.floor(s); }, sm=(a,b,v)=>{ const t=Math.max(0,Math.min(1,(v-a)/(b-a))); return t*t*(3-2*t); };
+  const K=[[0,255,250,238],[.18,255,222,160],[.5,255,160,72],[1,176,62,24]];
+  const heat=t=>{ let k=1; while(k<3&&t>K[k][0]) k++; const a=K[k-1], b=K[k], u=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))); return [a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,a[3]+(b[3]-a[3])*u]; };
+  holeTex=mk((q,th)=>{ if(q<ri*.9||q>=1) return null; const t=(q-ri)/(1-ri), u=q*52, i0=Math.floor(u), f=u-i0, ring=hs(i0)+(hs(i0+1)-hs(i0))*f*f*(3-2*f);     /* fine rings, and a few brighter arms */
+    const arm=.56+.26*Math.sin(2*th+q*13)+.18*Math.sin(5*th-q*21+2);
+    const I=sm(-.05,.05,t)*Math.pow(Math.max(0,1-t),1.15)*sm(1,.8,t)*(.66+.34*ring)*(.7+.3*arm), c=heat(Math.max(0,t));
+    return I>.003?[c[0],c[1],c[2],Math.min(255,I*400)]:null; });
+  holeHalo=mk((q,th)=>{ const a=.5, I=sm(a,a+.035,q)*Math.pow(Math.max(0,(1-q)/(1-a)),1.5)*(.42+.58*(.5-.5*Math.cos(th)))*(.67-.33*Math.sin(th));
+    if(I<=.004) return null; const c=heat(Math.min(1,(q-a)*1.5)); return [c[0],c[1],c[2],Math.min(255,I*380)]; });
+  holeBuf=document.createElement('canvas'); holeBuf.width=holeBuf.height=S; }
+function drawHole(ctx,x,y,r,rx,al){ if(!holeTex) holeMake();
+  const t=performance.now()/1000, S=holeBuf.width, tick=holeStill?0:Math.floor(t*30);
+  if(tick!==holeAt){ holeAt=tick; const b=holeBuf.getContext('2d');                                /* this frame's disc: turned a little, and dimmed on the side moving away */
+    b.globalCompositeOperation='source-over'; b.clearRect(0,0,S,S); b.save(); b.translate(S/2,S/2); b.rotate(holeStill?0:-t*.2); b.drawImage(holeTex,-S/2,-S/2); b.restore();
+    const lg=b.createLinearGradient(0,0,S,0); lg.addColorStop(0,'rgba(0,0,0,1)'); lg.addColorStop(1,'rgba(0,0,0,.24)'); b.globalCompositeOperation='destination-in'; b.fillStyle=lg; b.fillRect(0,0,S,S); }
+  const rs=r*.6, Ro=r*2.4, k=Math.max(.1,Math.abs(Math.sin(rx||0))), up=rx<0, pu=holeStill?1:1+.03*Math.sin(t*1.1), A=ctx.globalAlpha*(al===undefined?1:Math.max(0,al));
+  ctx.save(); ctx.globalAlpha=A;
+  const g=ctx.createRadialGradient(x,y,rs*.9,x,y,r*3.8*pu); g.addColorStop(0,'rgba(255,196,120,.3)'); g.addColorStop(.3,'rgba(255,150,70,.12)'); g.addColorStop(1,'rgba(255,110,40,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r*3.8*pu,0,7); ctx.fill();
+  const half=far=>{ ctx.save(); ctx.translate(x,y); ctx.scale(1,k); ctx.beginPath(); ctx.rect(-Ro,(far!==up)?-Ro:0,Ro*2,Ro); ctx.clip();
+    ctx.globalCompositeOperation='lighter'; ctx.drawImage(holeBuf,-Ro,-Ro,Ro*2,Ro*2); ctx.restore(); };
+  ctx.save(); ctx.translate(x,y); ctx.scale(1,Math.min(1,k*2.3)); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=A*.2; ctx.drawImage(holeBuf,-Ro,-Ro,Ro*2,Ro*2); ctx.restore();      /* the disc's own glow */
+  half(true);
+  ctx.save(); ctx.translate(x,y); if(up) ctx.scale(1,-1); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=A*(1-k*.7); ctx.drawImage(holeHalo,-rs*2,-rs*2,rs*4,rs*4); ctx.restore();
+  ctx.fillStyle='#000'; ctx.beginPath(); ctx.arc(x,y,rs,0,7); ctx.fill();
+  ctx.globalCompositeOperation='lighter'; ctx.strokeStyle='rgba(255,232,196,.8)'; ctx.lineWidth=Math.max(.8,rs*.05); ctx.beginPath(); ctx.arc(x,y,rs*1.02,0,7); ctx.stroke(); ctx.globalCompositeOperation='source-over';
+  half(false);
+  ctx.restore(); }
 /* ---------- the sky behind the graph ----------
    Pre-rendered once per size: a Milky Way band with dust lanes, a couple of
    faint nebulae, a distant galaxy, and stars coloured by temperature. The
@@ -998,11 +1020,11 @@ function buildSky(W,H,dpr){
 let GC={link:'140,150,180',ring:'255,255,255',label:'200,210,230'};
 function readGC(){const cs=getComputedStyle(document.documentElement);
  GC={link:(cs.getPropertyValue('--glink')||'140,150,180').trim(),ring:(cs.getPropertyValue('--gring')||'255,255,255').trim(),label:(cs.getPropertyValue('--glabel')||'200,210,230').trim()};}
-$('#glgd').innerHTML=[['Me','hub'],['Area','area'],['Paper','pub'],['Project','proj'],['Venue','venue']]
+$('#glgd').innerHTML=[['Area','area'],['Paper','pub'],['Project','proj'],['Venue','venue']]
  .map(([l,k])=>`<span><i style="background:${C[k]}"></i>${l}</span>`).join('');
 const N=[],L=[],R=()=>(Math.random()-.5);
 const add=(label,type,r,meta,go)=>{const n={label,type,r,meta,go,x:R()*260,y:R()*200,z:R()*260,vx:0,vy:0,vz:0,pin:false,spin:0.035+Math.random()*0.06};N.push(n);return n};
-const hub=add(S.preferred,'hub',26,{t:S.name,sub:S.role,d:'This star is me. Every planet around it is one of my research areas, papers, projects or venues.'},'#research'); hub.x=hub.y=hub.z=0;
+const hub=add('Black hole','hub',26,{t:'Black hole',sub:'Centre of the galaxy',d:'Every planet around it is one of my research areas, papers, projects or venues.'},'#research'); hub.x=hub.y=hub.z=0;
 const areas=S.interests.map(i=>add(i.t.split(' in ')[0].replace(' & ',' and '),'area',13,{t:i.t,sub:'Research area',d:i.d,tags:i.tags},'#research'));
 areas.forEach(a=>L.push([hub,a,118]));
 const ven={};
@@ -1014,7 +1036,6 @@ S.pubs.forEach((p,i)=>{
 });
 (window.ALLPROJECTS||[]).filter(p=>p.topics.includes('Research & Industry')).slice(0,9)
  .forEach((p,i)=>{const n=add(p.t,'proj',7,{t:p.t,sub:'Project · '+p.y,d:p.d,tags:p.tags,y:p.y},'#work');L.push([areas[i%areas.length],n,80])});
-let avatar=null; const ai=new Image(); ai.onload=()=>avatar=ai; ai.src='/images/profile_graph.jpg';
 function physics(){
   for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){
     const a=N[i],b=N[j];let dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z;
@@ -1606,10 +1627,7 @@ function View(canvas,tipEl,opts){
       const off=p.sx+rd*5<0||p.sx-rd*5>V.W||p.sy+rd*5<0||p.sy-rd*5>V.H;
       if(off){}
       else if(n===hub){
-        drawStar(ctx,p.sx,p.sy,r);
-        if(avatar){ ctx.save();ctx.beginPath();ctx.arc(p.sx,p.sy,r,0,7);ctx.clip();
-          ctx.drawImage(avatar,p.sx-r,p.sy-r,r*2,r*2);ctx.restore(); }
-        ctx.beginPath();ctx.arc(p.sx,p.sy,r,0,7);ctx.strokeStyle='rgba(255,226,170,.9)';ctx.lineWidth=2;ctx.stroke();
+        drawHole(ctx,p.sx,p.sy,r,V.rotX);
       } else {
         let lx=hp.cx-p.cx, ly=hp.cy-p.cy, lz=-(hp.z-p.z); const ll=Math.hypot(lx,ly,lz)||1;
         drawPlanet(ctx,p.sx,p.sy,rd+(n===V.hover?2:0),c,n.type,n.spin,{x:lx/ll,y:ly/ll,z:lz/ll});
@@ -1629,7 +1647,7 @@ function View(canvas,tipEl,opts){
           for(const n of N){ if(n===hub) continue; const p=P.get(n); if(!p.vis||p.d>=hp.d) continue; const rr=Math.max(3,n.r*p.s*.8), dd=Math.hypot(p.sx-hp.sx,p.sy-hp.sy);
             if(dd<rr+hr) occ=Math.max(occ,Math.min(1,(rr+hr-dd)/(hr*1.4))); }
           const F=(1-occ)*Math.min(1,.35+hr/90)*Math.min(1,Math.hypot(V.W/2-hp.sx,V.H/2-hp.sy)/(Math.min(V.W,V.H)*.3))*(V.hover?.4:1)*(V.land?1-Math.min(1,(V.land.zoom||0)*2):1);
-          if(F>.03) lensFlare(ctx,hp.sx,hp.sy,V.W,V.H,F,false); } }
+          if(F>.03) lensFlare(ctx,hp.sx,hp.sy,V.W,V.H,F*.55,false); } }
       if(V.focus&&!V.land){ const n=V.focus, p=P.get(n);                                           /* target brackets on the planet we are flying to */
         if(p.vis){ const rr=(n===hub?n.r*p.s:Math.max(3,n.r*p.s*.8))*(n.type==='venue'?2.36:1)+Math.max(8,Math.min(V.W,V.H)*.022), t=tms*.25;
           ctx.strokeStyle=`rgba(125,211,252,${V.fly?.75:.36})`; ctx.lineWidth=1.2; ctx.lineCap='round';
@@ -1639,7 +1657,7 @@ function View(canvas,tipEl,opts){
     if(G&&(G.phase==='dive'||G.phase==='out')){ const n=G.n, p=P.get(n), z=ease(Math.max(0,Math.min(1,G.zoom||0))), D=G.D;
       const r0=n===hub?n.r*p.s:Math.max(3,n.r*p.s*.8), sag=Math.min(V.H*.84,V.W*.5)*DIP0*.4142*1.13, ch=V.W*.565, RE=(ch*ch+sag*sag)/(2*sag), limb=V.H*.3644-V.oy;
       const R=r0*Math.pow(RE/r0,z), q=(R-r0)/(RE-r0), x=p.sx+(V.W/2-p.sx)*z, y=p.sy-r0+(limb-(p.sy-r0))*q+R;
-      if(n===hub){ drawStar(ctx,x,y,R); const sg=ctx.createRadialGradient(x,y,0,x,y,R); sg.addColorStop(0,'#fff6dc'); sg.addColorStop(.7,'#ffc468'); sg.addColorStop(1,'#ff9a3c');
+      if(n===hub){ if(z<.45) drawHole(ctx,x,y,R,V.rotX,1-z/.45); const sg=ctx.createRadialGradient(x,y,0,x,y,R); sg.addColorStop(0,'#fff6dc'); sg.addColorStop(.7,'#ffc468'); sg.addColorStop(1,'#ff9a3c');
         ctx.globalAlpha=Math.min(1,z*2.2); ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(x,y,R,0,7); ctx.fill(); ctx.globalAlpha=1; }
       else { let lx=hp.cx-p.cx, ly=hp.cy-p.cy, lz=-(hp.z-p.z); const ll=Math.hypot(lx,ly,lz)||1;
         drawPlanet(ctx,x,y,R,C[n.type],n.type,n.spin,{x:lx/ll*(1-z),y:ly/ll*(1-z)-z*.3,z:lz/ll*(1-z)+z});
@@ -1688,7 +1706,7 @@ const GFOOT=['Drag background to orbit · click a planet to fly to it · double-
   'Drag to look around · click the planet again to land on it · Esc to go back',
   'Drag to steer · Esc to launch back to space'];
 const LANDK={pub:['Touchdown · ocean world','Low over the water'],proj:['Touchdown · red desert world','Low over the dunes'],
-  area:['Gas giant · no ground here','Riding the cloud deck'],venue:['Ringed giant · no ground here','Under the rings'],hub:['The star at the centre','Skimming the surface']};
+  area:['Gas giant · no ground here','Riding the cloud deck'],venue:['Ringed giant · no ground here','Under the rings'],hub:['The black hole at the centre','Skimming the disc']};
 let landTimer=0, landType=0;
 function landInfo(n){ const m=n.meta, T=n.type, nb=N.filter(x=>x!==n&&L.some(([a,b])=>(a===n&&b===x)||(b===n&&a===x))), of=t=>nb.filter(x=>x.type===t);
   const cut=(s,k)=>s.length>k?s.slice(0,k-1)+'…':s, F=[];
@@ -1698,11 +1716,10 @@ function landInfo(n){ const m=n.meta, T=n.type, nb=N.filter(x=>x!==n&&L.some(([a
   else if(T==='area'){ F.push(['In orbit',of('pub').length+' papers · '+of('proj').length+' projects']); if(m.tags) F.push(['Weather',m.tags.join(' · ')]);
     if(of('pub')[0]) F.push(['Nearest moon',cut(of('pub')[0].meta.t,62)]); }
   else if(T==='venue'){ const ps=of('pub'); ps.slice(0,4).forEach((p,i)=>F.push([i?'':(ps.length===1?'Paper':'Papers'),cut(p.meta.t,64)])); }
-  else { F.push(['Role',S.role]); F.push(['Lab',S.org]); }
   $('#glk').textContent=LANDK[T][0]; $('#glt').textContent=m.t; $('#glf').innerHTML=F.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   const d=m.d||(T==='venue'?'A venue where my work was published.':''), el=$('#gld'); clearInterval(landType); el.textContent='';
   if(reduce) el.textContent=d; else { let i=0; landType=setInterval(()=>{ i+=3; el.textContent=d.slice(0,i); if(i>=d.length) clearInterval(landType); },16); }
-  $('#glmore').textContent=T==='hub'?'Learn more about me →':'Learn more →'; }
+  $('#glmore').textContent='Learn more →'; }
 function landMore(n){ const t=n.meta.t, find=q=>[...document.querySelectorAll(q)].find(e=>e.textContent.includes(t));
   let el=n.type==='pub'?find('#pb .pub'):n.type==='proj'?find('#pj .pjc'):n.type==='area'?find('#ints .card'):null; const sec=!el; el=el||document.querySelector(n.go);
   closeModal(); if(!el) return;
@@ -1796,7 +1813,6 @@ $('#sk').innerHTML=`<h3>Technical skills</h3>`+S.skills.map(s=>`<div class="skr"
  <div>${s.v.map(v=>`<span class="sk">${v}</span>`).join('')}</div></div>`).join('');
 $('#aw').innerHTML=`<h3>Honours and awards</h3>`+S.awards.map(a=>`<div class="aw ${a.gold?'g':''}"><i></i>
  <div><b>${a.t}</b><span>${a.d}</span></div></div>`).join('');
-$('#fb').textContent=S.bio1;
 $('#fl').innerHTML=`<a class="btn p" href="mailto:${S.email}">${S.email}</a>`+
  Object.entries(S.links).map(([k,v])=>`<a class="btn" href="${v}" target="_blank">${SOCL[k]||k}</a>`).join('');
 
