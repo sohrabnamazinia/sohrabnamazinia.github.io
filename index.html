@@ -1813,8 +1813,8 @@ $('#sk').innerHTML=`<h3>Technical skills</h3>`+S.skills.map(s=>`<div class="skr"
  <div>${s.v.map(v=>`<span class="sk">${v}</span>`).join('')}</div></div>`).join('');
 $('#aw').innerHTML=`<h3>Honours and awards</h3>`+S.awards.map(a=>`<div class="aw ${a.gold?'g':''}"><i></i>
  <div><b>${a.t}</b><span>${a.d}</span></div></div>`).join('');
-$('#fl').innerHTML=`<a class="btn p" href="mailto:${S.email}">${S.email}</a>`+
- Object.entries(S.links).map(([k,v])=>`<a class="btn" href="${v}" target="_blank">${SOCL[k]||k}</a>`).join('');
+{ const bt=([k,v])=>`<a class="btn" href="${v}" target="_blank">${SOCL[k]||k}</a>`, E=Object.entries(S.links);
+  $('#fl').innerHTML=E.filter(e=>e[0]==='linkedin').map(bt).join('')+`<a class="btn p" href="mailto:${S.email}" title="${S.email}">Gmail</a>`+E.filter(e=>e[0]!=='linkedin').map(bt).join(''); }
 
 /* ---------- break the ice ---------- */
 (function(){
