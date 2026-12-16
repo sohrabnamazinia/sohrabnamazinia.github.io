@@ -1,0 +1,110 @@
+---
+layout: null
+sitemap: false
+permalink: /404.html
+---
+{% raw %}<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Sohrab Namazi Nia</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#05060d">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/me-96.png">
+<link rel="apple-touch-icon" href="/images/me-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eaeef7;--mute:#98a1b8;--line:rgba(255,255,255,.14);--d:clamp(150px,min(31vw,42vh),380px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:#05060d;color:var(--ink);font:400 15.5px/1.62 Sora,system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #ffd29a;outline-offset:4px;border-radius:8px}
+#sky,#hole{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hole{z-index:2}
+.top{position:relative;z-index:3;padding:26px 32px;font-weight:600;font-size:14.5px;letter-spacing:-.015em}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 8vh}
+/* the digits sit behind the disc, the words in front of it */
+.num{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;font:600 var(--d)/1 Sora,system-ui,sans-serif;letter-spacing:-.04em;user-select:none;
+ margin-bottom:calc(var(--d)*.1)}
+.num span{background:linear-gradient(180deg,#f3f5fb 18%,#69718a 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num i{width:calc(var(--d)*.86);height:calc(var(--d)*.86)}
+h1{font:600 clamp(24px,3.2vw,36px)/1.15 Sora,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+p{margin:0 0 28px;color:var(--mute);max-width:46ch;overflow-wrap:anywhere}
+p b{font:500 .93em 'IBM Plex Mono',monospace;color:var(--ink)}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-size:14px;font-weight:600;background:var(--ink);color:#0b0e18;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#fff}
+.more{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:26px;font-size:13.4px;color:var(--mute)}
+.more a{padding:6px 0;transition:color .2s}
+.more a:hover{color:var(--ink)}
+h1,p,.btn,.more{position:relative;z-index:3}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="hole" aria-hidden="true"></canvas>
+<a class="top" href="/">Sohrab Namazi Nia</a>
+<main>
+ <div class="num" aria-hidden="true"><span>4</span><i id="o"></i><span>4</span></div>
+ <h1>Page not found</h1>
+ <p id="msg">This page does not exist.</p>
+ <a class="btn" href="/">Go to the homepage</a>
+ <nav class="more" aria-label="Sections"><a href="/#research">Research</a><a href="/#pubs">Publications</a><a href="/#exp">Experience</a><a href="/#work">Projects</a><a href="/#talks">Talks</a><a href="/#contact">Contact</a></nav>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* name the address that was asked for */
+let path=location.pathname; try{ path=decodeURI(path); }catch(e){}
+if(path.length>1&&!/^\/404(\.html)?\/?$/.test(path)){ const b=document.createElement('b'); b.textContent=path.length>32?path.slice(0,31)+'…':path;
+  $('#msg').replaceChildren('There is nothing at ',b,'.'); }
+
+/* the homepage's black hole, drawn larger */
+const S=880; let tex,halo,buf;
+function make(){ const h=S/2, ri=.32;
+  const mk=f=>{ const c=document.createElement('canvas'); c.width=c.height=S; const g=c.getContext('2d'), im=g.createImageData(S,S), d=im.data;
+    for(let y=0;y<S;y++) for(let x=0;x<S;x++){ const dx=(x+.5-h)/h, dy=(y+.5-h)/h, q=Math.hypot(dx,dy); if(q>=1) continue; const o=f(q,Math.atan2(dy,dx)), i=(y*S+x)*4;
+      if(o){ d[i]=o[0]; d[i+1]=o[1]; d[i+2]=o[2]; d[i+3]=o[3]; } }
+    g.putImageData(im,0,0); return c; };
+  const hs=i=>{ const s=Math.sin(i*127.1+11.7)*43758.5453; return s-Math.floor(s); }, sm=(a,b,v)=>{ const t=Math.max(0,Math.min(1,(v-a)/(b-a))); return t*t*(3-2*t); };
+  const K=[[0,255,250,238],[.18,255,222,160],[.5,255,160,72],[1,176,62,24]];
+  const heat=t=>{ let k=1; while(k<3&&t>K[k][0]) k++; const a=K[k-1], b=K[k], u=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))); return [a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,a[3]+(b[3]-a[3])*u]; };
+  const nz=(q,n)=>{ const u=q*n, i=Math.floor(u), f=u-i; return hs(i)+(hs(i+1)-hs(i))*f*f*(3-2*f); };
+  tex=mk((q,th)=>{ if(q<ri*.9) return null; const t=(q-ri)/(1-ri), ring=.6*nz(q,52)+.4*nz(q+3,150), arm=.56+.26*Math.sin(2*th+q*13)+.18*Math.sin(5*th-q*21+2);
+    const I=sm(-.05,.05,t)*Math.pow(Math.max(0,1-t),1.15)*sm(1,.8,t)*(.62+.38*ring)*(.7+.3*arm), c=heat(Math.max(0,t)); return I>.003?[c[0],c[1],c[2],Math.min(255,I*400)]:null; });
+  halo=mk((q,th)=>{ const a=.5, I=sm(a,a+.035,q)*Math.pow(Math.max(0,(1-q)/(1-a)),1.5)*(.42+.58*(.5-.5*Math.cos(th)))*(.67-.33*Math.sin(th));
+    if(I<=.004) return null; const c=heat(Math.min(1,(q-a)*1.5)); return [c[0],c[1],c[2],Math.min(255,I*380)]; });
+  buf=document.createElement('canvas'); buf.width=buf.height=S; }
+function hole(ctx,x,y,rs,rx,t){ const b=buf.getContext('2d'), Ro=rs*4, k=Math.max(.1,Math.sin(rx)), gr=rs*6.2*(1+.03*Math.sin(t*1.1));
+  b.globalCompositeOperation='source-over'; b.clearRect(0,0,S,S); b.save(); b.translate(S/2,S/2); b.rotate(-t*.2); b.drawImage(tex,-S/2,-S/2); b.restore();
+  const lg=b.createLinearGradient(0,0,S,0); lg.addColorStop(0,'rgba(0,0,0,1)'); lg.addColorStop(1,'rgba(0,0,0,.24)'); b.globalCompositeOperation='destination-in'; b.fillStyle=lg; b.fillRect(0,0,S,S);
+  ctx.save(); ctx.translate(x,y); ctx.rotate(-.16);
+  const g=ctx.createRadialGradient(0,0,rs*.9,0,0,gr); g.addColorStop(0,'rgba(255,196,120,.26)'); g.addColorStop(.3,'rgba(255,150,70,.09)'); g.addColorStop(1,'rgba(255,110,40,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,gr,0,7); ctx.fill();
+  const half=far=>{ ctx.save(); ctx.scale(1,k); ctx.beginPath(); ctx.rect(-Ro,far?-Ro:0,Ro*2,Ro); ctx.clip(); ctx.globalCompositeOperation='lighter'; ctx.drawImage(buf,-Ro,-Ro,Ro*2,Ro*2); ctx.restore(); };
+  ctx.save(); ctx.scale(1,Math.min(1,k*2.3)); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=.2; ctx.drawImage(buf,-Ro,-Ro,Ro*2,Ro*2); ctx.restore();
+  half(true);
+  ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=1-k*.7; ctx.drawImage(halo,-rs*2,-rs*2,rs*4,rs*4); ctx.restore();
+  ctx.fillStyle='#000'; ctx.beginPath(); ctx.arc(0,0,rs,0,7); ctx.fill();
+  ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle='rgba(255,232,196,.8)'; ctx.lineWidth=Math.max(1,rs*.035); ctx.beginPath(); ctx.arc(0,0,rs*1.02,0,7); ctx.stroke(); ctx.restore();
+  half(false); ctx.restore(); }
+
+/* stars that circle the hole and slowly fall in */
+const COL=['155,176,255','202,215,255','248,247,255','255,244,234','255,210,161'], sky=$('#sky'), top=$('#hole'), sc=sky.getContext('2d'), hc=top.getContext('2d');
+let W=0,H=0,X=0,Y=0,R=0,far=0,stars=[],tilt=.24,want=.24,last=0,T=8;
+function fit(){ const p=Math.min(2,devicePixelRatio||1), o=$('#o').getBoundingClientRect(); W=document.documentElement.clientWidth; H=Math.max(innerHeight,document.body.offsetHeight);
+  for(const [c,g] of [[sky,sc],[top,hc]]){ c.width=W*p; c.height=H*p; c.style.height=H+'px'; g.setTransform(p,0,0,p,0,0); }
+  X=o.left+o.width/2; Y=o.top+scrollY+o.height/2; R=o.width*.31; far=Math.hypot(Math.max(X,W-X),Math.max(Y,H-Y))+20;
+  const n=Math.round(Math.min(620,W*H/2300)); stars=Array.from({length:n},()=>({q:Math.sqrt(Math.random())*far,a:Math.random()*6.283,s:.35+Math.pow(Math.random(),4)*1.3,o:.25+Math.random()*.65,c:COL[Math.random()*COL.length|0]})); }
+function draw(now){ const dt=Math.min(.05,(now-last)/1000||0); last=now; T+=dt; tilt+=(want-tilt)*Math.min(1,dt*3);
+  sc.clearRect(0,0,W,H); hc.clearRect(0,0,W,H); sc.lineCap='round';
+  for(const s of stars){ const w=.5*Math.pow(R/s.q,1.5); if(!still){ s.a-=w*dt; s.q-=dt*(1.2+R*R*9/s.q/s.q); } if(s.q<R*1.1){ s.q=far*(.8+.2*Math.random()); s.a=Math.random()*6.283; s.b=0; }
+    s.b=Math.min(1,(s.b===undefined?1:s.b)+dt*.5);
+    const q=s.q+R*R*.5/s.q, L=still?0:Math.min(.4,w*w*2.2); sc.strokeStyle='rgba('+s.c+','+(s.o*s.b)+')'; sc.lineWidth=s.s*1.25; sc.beginPath(); sc.arc(X,Y,q,s.a,s.a+Math.max(L,.0004)); sc.stroke(); }
+  hole(hc,X,Y,R,tilt,T); if(!still) requestAnimationFrame(draw); }
+make(); fit(); requestAnimationFrame(draw);
+const again=()=>{ fit(); if(still) draw(0); };
+addEventListener('resize',again); if(document.fonts) document.fonts.ready.then(again);
+/* the view tips a little as the pointer moves up and down */
+if(!still) addEventListener('pointermove',e=>{ want=.16+.2*e.clientY/innerHeight; });
+})();
+</script>
+</body></html>
+{% endraw %}
