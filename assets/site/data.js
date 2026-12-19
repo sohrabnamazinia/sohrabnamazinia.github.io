@@ -50,8 +50,8 @@ window.SITE = {
     researchgate: "https://www.researchgate.net/profile/Sohrab-Namazi-Nia"
   },
   stats: [
-    { v: "10", l: "Publications" },
-    { v: "SIGMOD · VLDB", l: "Venues" },
+    { v: "11", l: "Publications" },
+    { v: "SIGMOD · VLDB · ICLR", l: "Venues" },
     { v: "NSF & ONR", l: "Funded research" },
     { v: "#1", l: "Top student, CE IUST '19" }
   ],
@@ -67,6 +67,12 @@ window.SITE = {
       tags: ["Multimodal", "Recommendation", "Data lakes"] }
   ],
   pubs: [
+    { st: "Accepted", venue: "ICLR 2027", tag: "ICLR", y: 2027,
+      t: "APEX: Adaptive Progressive Examination of Agentic Workflows",
+      a: "<b>Sohrab Namazi Nia</b>, Arnav Singh, Behrooz Omidvar-Tehrani, Senjuti Basu Roy",
+      d: "APEX examines an agentic workflow before deployment and names its weak units, whether agents, channels, memory or tools, together with the aspect each is weak in.",
+      link: "https://openreview.net/forum?id=5q71a1z4oO", linkLabel: "OpenReview",
+      k: ["Agentic AI", "LLMs", "Evaluation"] },
     { st: "Published", venue: "Expert Systems with Applications", tag: "ESWA", y: 2026,
       t: "Exploring Humans and LLMs collaboration in the Data Science Pipeline",
       a: "<b>Sohrab Namazi Nia</b>, Senjuti Basu Roy",
