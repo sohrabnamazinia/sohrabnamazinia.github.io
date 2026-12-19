@@ -71,7 +71,6 @@ window.SITE = {
       t: "APEX: Adaptive Progressive Examination of Agentic Workflows",
       a: "<b>Sohrab Namazi Nia</b>, Arnav Singh, Behrooz Omidvar-Tehrani, Senjuti Basu Roy",
       d: "APEX examines an agentic workflow before deployment and names its weak units, whether agents, channels, memory or tools, together with the aspect each is weak in.",
-      link: "https://openreview.net/forum?id=5q71a1z4oO", linkLabel: "OpenReview",
       k: ["Agentic AI", "LLMs", "Evaluation"] },
     { st: "Published", venue: "Expert Systems with Applications", tag: "ESWA", y: 2026,
       t: "Exploring Humans and LLMs collaboration in the Data Science Pipeline",
