@@ -51,7 +51,7 @@ window.SITE = {
   },
   stats: [
     { v: "11", l: "Publications" },
-    { v: "SIGMOD · VLDB · ICLR", l: "Venues" },
+    { v: "ICLR · SIGMOD · VLDB", l: "Venues" },
     { v: "NSF & ONR", l: "Funded research" },
     { v: "#1", l: "Top student, CE IUST '19" }
   ],
