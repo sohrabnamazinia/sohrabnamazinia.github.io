@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX: Adaptive Progressive Examination of Agentic Workflows</title>
+<meta name="description" content="APEX examines an agentic workflow before deployment and names its weak units, whether agents, channels, memory or tools, together with the aspect each is weak in. ICLR 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="APEX: Adaptive Progressive Examination of Agentic Workflows">
+<meta property="og:description" content="Find the weak unit of an agentic workflow, and the aspect it is weak in, before deployment. ICLR 2027.">
+<meta property="og:url" content="https://sohrabnia.com/apex/">
+<meta property="og:image" content="https://sohrabnia.com/apex/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sohrabnia.com/apex/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5F5B'/%3E%3Cpath d='M32 14 47 50h-7l-3.2-8.2H27.2L24 50h-7L32 14Zm0 13.5-3 8.3h6l-3-8.3Z' fill='%23FAF6EE'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apex.css?v=13">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="nav-mark" href="#top">APEX</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────── hero ───────────── -->
+  <section class="hero">
+    <p class="venue">ICLR 2027</p>
+    <h1 class="mark">APEX</h1>
+    <p class="title">Adaptive Progressive Examination of Agentic Workflows</p>
+    <p class="authors">
+      <a href="https://sohrabnia.com">Sohrab Namazi Nia</a>,
+      <span>Arnav Singh</span>,
+      <span>Behrooz Omidvar-Tehrani</span>,
+      <span>Senjuti Basu Roy</span>
+    </p>
+    <div class="links">
+      <span class="btn soon" aria-disabled="true" title="The paper will be linked here soon">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5h-10.5z M12 2.5v3.5h3.5 M7.5 10h5 M7.5 13h5" /></svg>Paper<small>coming soon</small></span>
+      <a class="btn" href="https://github.com/sohrabnamazinia/APEX" target="_blank" rel="noopener">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6 3 10l4 4 M13 6l4 4-4 4 M11.3 4.5 8.7 15.5" /></svg>Code</a>
+      <a class="btn" href="#video">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" /></svg>Video</a>
+      <a class="btn" href="#cite">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11.5c0-3 1.4-5 4-6 M4 11.5h3.6v3.6H4z M11.4 11.5c0-3 1.4-5 4-6 M11.4 11.5H15v3.6h-3.6z" /></svg>BibTeX</a>
+    </div>
+    <p class="pitch">Find the weak unit of an agentic workflow, and the aspect it is weak in, <em>before</em> it fails in deployment.</p>
+  </section>
+
+  <!-- ───────────── teaser ───────────── -->
+  <section class="teaser" id="video" aria-label="Teaser video">
+    <div class="player" id="player">
+      <div class="stage" id="stage"></div>
+      <div class="controls">
+        <button type="button" class="pp" id="pp" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4v12l10-6z"/></svg>
+          <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4h3.2v12H5.5z M11.3 4h3.2v12h-3.2z"/></svg>
+        </button>
+        <input type="range" class="scrub" id="scrub" min="0" max="1000" value="0" aria-label="Position in the video">
+        <span class="time" id="time">0:00 / 1:00</span>
+        <a class="dl" href="apex-teaser.mp4" download>MP4</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── headline numbers ───────────── -->
+  <section class="stats" aria-label="Headline results">
+    <div class="stat">
+      <p class="num"><span data-count="63.6">63.6</span><small>%</small></p>
+      <p class="lab">of weak units named first, across agents, channels, memory and tools</p>
+      <p class="vs">17.6% for the strongest prior method</p>
+    </div>
+    <div class="stat">
+      <p class="num"><span data-count="90.5">90.5</span><small>%</small></p>
+      <p class="lab">on agents, the only unit kind prior methods can name</p>
+      <p class="vs">69.0% for the strongest prior method</p>
+    </div>
+    <div class="stat">
+      <p class="num"><span data-count="81.9">81.9</span><small>%</small></p>
+      <p class="lab">of the units it localizes come with the correct weak aspect</p>
+      <p class="vs">prior methods return no aspect</p>
+    </div>
+    <div class="stat">
+      <p class="num"><span data-count="2.8">2.8</span><small>×</small></p>
+      <p class="lab">more of the lost performance recovered when an LLM repairs with APEX's diagnosis</p>
+      <p class="vs">0.62 of the gap, against 0.22 without it</p>
+    </div>
+  </section>
+
+  <!-- ───────────── overview ───────────── -->
+  <section class="sec" id="overview">
+    <p class="eyebrow">Overview</p>
+    <h2>Agentic workflows keep getting more complex, and so does finding what breaks them.</h2>
+    <div class="two">
+      <div class="prose">
+        <p>Most recent work on failure attribution reads the static logs of executions that have already failed. Those logs may say nothing about the tasks the workflow will be handed next, from a practically infinite task space.</p>
+        <p>Besides, the next task may expose an issue that is not about an agent at all, but about any other component of the workflow, such as a tool or the shared memory.</p>
+        <p><strong>APEX examines the workflow before deployment.</strong> It maintains a dynamic rubric tree of assertions about the workflow, and keeps handing it the task that is expected to maximally reduce the statistical uncertainty about them. It localizes the weak units together with the specific aspect in which they are weak, and can also serve as a regression check before each release.</p>
+      </div>
+      <table class="contrast">
+        <thead><tr><th></th><th>Failure attribution</th><th class="ours">APEX</th></tr></thead>
+        <tbody>
+          <tr><th>Evidence</th><td>Static logs of executions that have already failed</td><td class="ours">Tasks it selects and runs before deployment</td></tr>
+          <tr><th>Can name</th><td>An agent and a step</td><td class="ours">Any unit: agent, channel, memory or tool</td></tr>
+          <tr><th>Returns</th><td>One responsible agent</td><td class="ours">Ranked weak units, each with its weak aspect and the evidence</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ───────────── method ───────────── -->
+  <section class="sec" id="method">
+    <p class="eyebrow">Method</p>
+    <h2>A dynamic rubric tree, an adaptive examiner, and a localizer</h2>
+    <div class="stages">
+      <article class="stage-card">
+        <div class="fig" aria-hidden="true">
+          <svg viewBox="0 0 320 180">
+            <g class="edge"><path d="M160 34V56 M160 56H52V72 M160 56H124V72 M160 56H196V72 M160 56H268V72 M52 96v20 M124 96v20 M196 96v20 M268 96v20"/></g>
+            <rect class="n root" x="118" y="12" width="84" height="24" rx="6"/><text x="160" y="28.5" class="t c">workflow</text>
+            <g class="unit"><rect x="22" y="72" width="60" height="24" rx="6"/><text x="52" y="88.5" class="t c">agent</text></g>
+            <g class="unit"><rect x="90" y="72" width="68" height="24" rx="6"/><text x="124" y="88.5" class="t c">channel</text></g>
+            <g class="unit"><rect x="164" y="72" width="64" height="24" rx="6"/><text x="196" y="88.5" class="t c">memory</text></g>
+            <g class="unit"><rect x="240" y="72" width="56" height="24" rx="6"/><text x="268" y="88.5" class="t c">tool</text></g>
+            <g class="belief">
+              <rect class="bg" x="24" y="118" width="56" height="7" rx="3.5"/><rect class="ok" x="24" y="118" width="46" height="7" rx="3.5"/>
+              <rect class="bg" x="24" y="132" width="56" height="7" rx="3.5"/><rect class="ok" x="24" y="132" width="39" height="7" rx="3.5"/>
+              <rect class="bg" x="96" y="118" width="56" height="7" rx="3.5"/><rect class="ok" x="96" y="118" width="28" height="7" rx="3.5"/>
+              <rect class="bg" x="96" y="132" width="56" height="7" rx="3.5"/><rect class="ok" x="96" y="132" width="43" height="7" rx="3.5"/>
+              <rect class="bg" x="168" y="118" width="56" height="7" rx="3.5"/><rect class="ok" x="168" y="118" width="41" height="7" rx="3.5"/>
+              <rect class="bg" x="168" y="132" width="56" height="7" rx="3.5"/><rect class="ok" x="168" y="132" width="28" height="7" rx="3.5"/>
+              <rect class="bg" x="240" y="118" width="56" height="7" rx="3.5"/><rect class="ok" x="240" y="118" width="44" height="7" rx="3.5"/>
+              <rect class="bg" x="240" y="132" width="56" height="7" rx="3.5"/><rect class="bad" x="240" y="132" width="9" height="7" rx="3.5"/>
+              <rect class="bg" x="240" y="146" width="56" height="7" rx="3.5"/><rect class="ok" x="240" y="146" width="28" height="7" rx="3.5"/>
+            </g>
+            <text x="160" y="172" class="t c mut">assertions, each with a belief that it holds</text>
+          </svg>
+        </div>
+        <p class="step">1</p>
+        <h3>Rubric tree</h3>
+        <p>APEX dynamically builds a rubric tree of assertions for every unit: the agents, the channels, the shared memory and the tools. Each assertion carries a Bayesian belief that it holds, and the tree grows where the evidence conflicts.</p>
+      </article>
+
+      <article class="stage-card">
+        <div class="fig" aria-hidden="true">
+          <svg viewBox="0 0 320 180">
+            <g class="loop"><path d="M92 50H228 M252 74v32 M228 130H92 M68 106V74"/>
+              <path class="ah" d="M222 45l8 5-8 5z M247 100l5 8 5-8z M98 125l-8 5 8 5z M63 80l5-8 5 8z"/></g>
+            <g class="unit"><rect x="20" y="36" width="96" height="28" rx="7"/><text x="68" y="54.5" class="t c">expand</text></g>
+            <g class="unit"><rect x="204" y="36" width="96" height="28" rx="7"/><text x="252" y="54.5" class="t c">select probes</text></g>
+            <g class="unit"><rect x="204" y="116" width="96" height="28" rx="7"/><text x="252" y="134.5" class="t c">execute</text></g>
+            <g class="unit"><rect x="20" y="116" width="96" height="28" rx="7"/><text x="68" y="134.5" class="t c">update beliefs</text></g>
+            <text x="160" y="86" class="t c mut">next probe: the task</text><text x="160" y="101" class="t c mut">expected to teach the most</text>
+            <text x="160" y="172" class="t c mut">every result updates a Bayesian belief</text>
+          </svg>
+        </div>
+        <p class="step">2</p>
+        <h3>Adaptive progressive examiner</h3>
+        <p>Every task is a probe: its result updates the belief about one assertion. The next probe is the task expected to maximally reduce the statistical uncertainty that is left.</p>
+      </article>
+
+      <article class="stage-card">
+        <div class="fig" aria-hidden="true">
+          <svg viewBox="0 0 320 180">
+            <rect class="card" x="24" y="14" width="272" height="128" rx="10"/>
+            <text x="40" y="38" class="t cap">WEAK UNIT</text><text x="280" y="38" class="t cap e">TOOL</text>
+            <text x="40" y="60" class="t big">market data API</text>
+            <path class="rule" d="M40 72H280"/>
+            <text x="40" y="92" class="t cap">WEAK ASPECT</text>
+            <text x="40" y="112" class="t warn">inconsistent across calls</text>
+            <text x="40" y="129" class="t mut">market cap: $3.84B, then $4.21B</text>
+            <text x="160" y="172" class="t c mut">the equity research workflow of the video</text>
+          </svg>
+        </div>
+        <p class="step">3</p>
+        <h3>Localizer</h3>
+        <p>APEX narrows the weakness down to one unit, then to one aspect of it. It returns the weak units, ranked, each with its weak aspect and the evidence.</p>
+      </article>
+    </div>
+    <ul class="chips" aria-label="Technical ingredients">
+      <li>Beta posterior per assertion</li>
+      <li>Probes ranked by relevance-discounted uncertainty gain</li>
+      <li>Maximum marginal relevance for diverse probes</li>
+      <li>Footprints recorded by AXE</li>
+    </ul>
+  </section>
+
+  <!-- ───────────── results ───────────── -->
+  <section class="sec" id="results">
+    <p class="eyebrow">Results</p>
+    <h2>APEX names the weak unit first far more often than every baseline</h2>
+    <p class="lede">Top-1 accuracy on AXEBench instances, each perturbed in exactly one unit. Every examined workflow runs on <code>gpt-4o-mini</code>; APEX and all baselines run on <code>gpt-5-mini</code>.</p>
+
+    <div class="board" id="board">
+      <div class="board-head">
+        <div class="seg" role="group" aria-label="Benchmark" data-key="bench">
+          <button type="button" data-v="mab" aria-pressed="true">MultiAgentBench <span>165</span></button>
+          <button type="button" data-v="he" aria-pressed="false">HumanEval <span>80</span></button>
+        </div>
+        <div class="seg" role="group" aria-label="Unit kind" data-key="unit">
+          <button type="button" data-v="o" aria-pressed="true">All units</button>
+          <button type="button" data-v="a" aria-pressed="false">Agents</button>
+          <button type="button" data-v="c" aria-pressed="false">Channels</button>
+          <button type="button" data-v="m" aria-pressed="false">Memory</button>
+          <button type="button" data-v="t" aria-pressed="false">Tools</button>
+        </div>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="axis" aria-hidden="true"><span></span><div><i>0</i><i>25</i><i>50</i><i>75</i><i>100%</i></div><span></span></div>
+      <p class="note" id="board-note"></p>
+    </div>
+
+    <div class="takeaways">
+      <div><h3>The gain is not from executing more</h3><p>All-at-once×10 reads ten executions and spends more tokens than APEX, yet reaches 18.2%. APEX with randomly selected probes reaches 46.7%, against 63.6% when it selects them.</p></div>
+      <div><h3>A recorded run shows who displays the weakness</h3><p>Even when allowed to name any unit, a method that reads recorded runs still names an agent on most instances: 4.9% on channels and 2.4% on memory.</p></div>
+      <div><h3>It holds beyond coding</h3><p>On HotpotQA question answering, APEX reaches 61.9% against 13.1% for the best prior method, with 86.5% aspect accuracy.</p></div>
+    </div>
+
+    <!-- repair -->
+    <div class="sub">
+      <div class="sub-text">
+        <h3 class="h3big">An LLM repairs more of the damage when APEX tells it where to look</h3>
+        <p>The same <code>gpt-5-mini</code> repairer edits one unit of each perturbed workflow, with or without APEX's diagnosis. Neither is told which unit is weak.</p>
+        <div class="pairs">
+          <div><p class="pair-num">68.8%<small>vs 12.5%</small></p><p>of weaknesses removed</p></div>
+          <div><p class="pair-num">61.1%<small>vs 27.8%</small></p><p>of workflows back to healthy performance</p></div>
+        </div>
+      </div>
+      <figure class="chart">
+        <figcaption>Share of the healthy-to-faulted performance gap recovered</figcaption>
+        <div class="dumb" id="dumb"></div>
+        <div class="legend"><span><i class="dot hollow"></i>repairer alone</span><span><i class="dot solid"></i>repairer with APEX</span></div>
+      </figure>
+    </div>
+
+    <!-- more results -->
+    <div class="grid3">
+      <figure class="chart">
+        <figcaption>Accuracy grows with the severity of the weakness</figcaption>
+        <div id="sev"></div>
+        <p class="cap">Agent perturbations at four strengths. On memory, APEX rises from 14% to 62% while prior methods stay at zero. At the faintest setting a post-hoc method is handed a run in which the fault occurred; APEX has to trigger it.</p>
+      </figure>
+      <figure class="chart">
+        <figcaption>Every component of the examiner contributes</figcaption>
+        <div class="mini" id="abl"></div>
+        <p class="cap">One component removed at a time, on a balanced 45-instance subset. Intervals overlap, so the order among the three is not conclusive.</p>
+      </figure>
+      <figure class="chart">
+        <figcaption>Two to four times the tokens, four to five times the accuracy</figcaption>
+        <div id="cost"></div>
+        <p class="cap">Accuracy against examiner tokens per instance (log scale). B is the number of probes per round.</p>
+      </figure>
+    </div>
+
+    <!-- validation + limits -->
+    <div class="two foot">
+      <div>
+        <h3>Validated by human experts</h3>
+        <ul class="facts">
+          <li><b>82.0%</b><span>The decisions of APEX's judge match the majority of five experts (Cohen's κ = 0.719).</span></li>
+          <li><b>86.0%</b><span>Experts confirm the aspect judge on 50 cases.</span></li>
+          <li><b>77.5%</b><span>Annotators who cannot see the labels identify the same weak unit as AXEBench, and recognize every instance as perturbed.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where APEX is weakest</h3>
+        <p>Memory is the hardest unit, at 51.2% on MultiAgentBench and 40.0% on HumanEval: a memory that loses entries makes the agents reading it look responsible. Most errors are three such confusions: memory faults named as agents, broken tools named as agents, and broken channels named as memory. Each pair leaves near-identical evidence in a single run, and assertions that relate two units are the natural next step.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── benchmark ───────────── -->
+  <section class="sec" id="benchmark">
+    <p class="eyebrow">Engine and benchmark</p>
+    <h2>AXE runs and perturbs any workflow. AXEBench is what it generates.</h2>
+    <div class="axeflow" role="img" aria-label="AXE compiles a workflow from a description, records a footprint for every turn, and perturbs one unit to produce a labeled AXEBench instance.">
+      <div class="fig">
+        <svg viewBox="0 0 320 190">
+          <rect class="card" x="14" y="26" width="96" height="118" rx="8"/>
+          <text x="24" y="45" class="t cap">DESCRIPTION</text>
+          <text x="24" y="65" class="t mut">Five agents turn</text>
+          <text x="24" y="80" class="t mut">a company's</text>
+          <text x="24" y="95" class="t mut">filings into an</text>
+          <text x="24" y="110" class="t mut">investment</text>
+          <text x="24" y="125" class="t mut">memo.</text>
+          <g class="loop"><path d="M117 85H142"/><path class="ah" d="M140 80l8 5-8 5z"/></g>
+          <rect class="mem" x="156" y="34" width="150" height="17" rx="5"/><text x="164" y="46" class="t mut">shared memory</text>
+          <path class="dot" d="M167 80V51 M199 80V51 M231 80V51 M263 80V51 M295 80V51"/>
+          <g class="edge"><path d="M178 89h10 M210 89h10 M242 89h10 M274 89h10 M199 98v14H176v14 M227 98v14H212v14 M235 98v14H248v14 M295 98v14H284v14"/></g>
+          <g class="unit"><rect x="156" y="80" width="22" height="18" rx="5"/><rect x="188" y="80" width="22" height="18" rx="5"/><rect x="220" y="80" width="22" height="18" rx="5"/><rect x="252" y="80" width="22" height="18" rx="5"/><rect x="284" y="80" width="22" height="18" rx="5"/></g>
+          <g class="unit tool"><rect x="162" y="126" width="28" height="18" rx="5"/><rect x="198" y="126" width="28" height="18" rx="5"/><rect x="234" y="126" width="28" height="18" rx="5"/><rect x="270" y="126" width="28" height="18" rx="5"/></g>
+          <text x="160" y="178" class="t c mut">a description becomes a runnable workflow</text>
+        </svg>
+        <h3><span>1</span>Compile</h3>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 320 190">
+          <text x="146" y="36" class="t c mut">context</text><text x="194" y="36" class="t c mut">message</text><text x="242" y="36" class="t c mut">tool calls</text><text x="290" y="36" class="t c mut">memory</text>
+          <text x="14" y="66" class="t">deal screener</text><text x="14" y="98" class="t">filings reader</text><text x="14" y="130" class="t">DCF modeler</text>
+          <g class="soft"><rect x="125" y="52" width="42" height="20" rx="5"/><rect x="173" y="52" width="42" height="20" rx="5"/><rect x="269" y="52" width="42" height="20" rx="5"/>
+            <rect x="125" y="84" width="42" height="20" rx="5"/><rect x="173" y="84" width="42" height="20" rx="5"/><rect x="221" y="84" width="42" height="20" rx="5"/><rect x="269" y="84" width="42" height="20" rx="5"/>
+            <rect x="125" y="116" width="42" height="20" rx="5"/><rect x="173" y="116" width="42" height="20" rx="5"/><rect x="221" y="116" width="42" height="20" rx="5"/><rect x="269" y="116" width="42" height="20" rx="5"/></g>
+          <rect class="none" x="221" y="52" width="42" height="20" rx="5"/>
+          <g class="bar"><rect x="133" y="58" width="26" height="2.5" rx="1"/><rect x="133" y="64" width="17" height="2.5" rx="1"/><rect x="181" y="58" width="26" height="2.5" rx="1"/><rect x="181" y="64" width="20" height="2.5" rx="1"/>
+            <rect x="133" y="90" width="26" height="2.5" rx="1"/><rect x="133" y="96" width="21" height="2.5" rx="1"/><rect x="181" y="90" width="26" height="2.5" rx="1"/><rect x="181" y="96" width="14" height="2.5" rx="1"/>
+            <rect x="133" y="122" width="26" height="2.5" rx="1"/><rect x="133" y="128" width="19" height="2.5" rx="1"/><rect x="181" y="122" width="26" height="2.5" rx="1"/><rect x="181" y="128" width="23" height="2.5" rx="1"/></g>
+          <g class="pt"><circle cx="242" cy="94" r="3"/><circle cx="237" cy="126" r="3"/><circle cx="247" cy="126" r="3"/></g>
+          <text x="290" y="66" class="t c code">+ diff</text><text x="290" y="98" class="t c code">+ diff</text><text x="290" y="130" class="t c code">+ diff</text>
+          <text x="160" y="178" class="t c mut">a footprint for every turn</text>
+        </svg>
+        <h3><span>2</span>Run and record</h3>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 320 190">
+          <rect class="wk" x="14" y="20" width="128" height="26" rx="7"/><text x="78" y="37.5" class="t c">market data API</text>
+          <text x="152" y="37" class="t cap">PERTURBED IN ISOLATION</text>
+          <text x="14" y="77" class="t mut">healthy run</text><text x="14" y="105" class="t mut">perturbed run</text>
+          <g class="soft"><rect x="100" y="64" width="30" height="18" rx="4"/><rect x="135" y="64" width="30" height="18" rx="4"/><rect x="170" y="64" width="30" height="18" rx="4"/><rect x="205" y="64" width="30" height="18" rx="4"/><rect x="240" y="64" width="30" height="18" rx="4"/><rect x="275" y="64" width="30" height="18" rx="4"/>
+            <rect x="100" y="92" width="30" height="18" rx="4"/><rect x="135" y="92" width="30" height="18" rx="4"/></g>
+          <rect class="wk" x="170" y="92" width="30" height="18" rx="4"/>
+          <g class="wsoft"><rect x="205" y="92" width="30" height="18" rx="4"/><rect x="240" y="92" width="30" height="18" rx="4"/><rect x="275" y="92" width="30" height="18" rx="4"/></g>
+          <text x="14" y="133" class="t cap">LABEL</text>
+          <text x="14" y="151" class="t warn">market data API · inconsistent across calls</text>
+          <text x="160" y="178" class="t c mut">both runs kept, labeled by the fault</text>
+        </svg>
+        <h3><span>3</span>Perturb one unit</h3>
+      </div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>AXE</h3>
+        <p>An execution engine that stands between the examiner and the workflow.</p>
+        <ul class="ticks">
+          <li>Compiles a workflow from a specification or a natural-language description.</li>
+          <li>Records each turn's footprint: the context, the message, the tool calls, and the change to shared memory.</li>
+          <li>Perturbs any named unit in isolation, on its raw output, so the weakness is guaranteed and its label is known.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>AXEBench</h3>
+        <p class="bignum">6,332 <span>labeled instances</span></p>
+        <p class="stack-cap">Perturbed unit</p>
+        <div class="stack" id="stack" role="img" aria-label="2,636 weak agents, 1,584 weak channels, 1,056 weak tools, 1,056 weak memories"></div>
+        <p class="small">Built on the 100 coding tasks of MultiAgentBench and the 164 problems of HumanEval, with twelve perturbations per task. Each instance stores the healthy and the perturbed run, so post-hoc methods receive exactly the evidence they were designed for, and every instance can be re-executed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── cite ───────────── -->
+  <section class="sec" id="cite">
+    <p class="eyebrow">Cite</p>
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button type="button" id="copy">Copy</button>
+<pre id="bibtex">@inproceedings{namazinia2027apex,
+  title     = {{APEX}: Adaptive Progressive Examination of Agentic Workflows},
+  author    = {Namazi Nia, Sohrab and Singh, Arnav and Omidvar-Tehrani, Behrooz and Basu Roy, Senjuti},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>APEX · ICLR 2027</p>
+  <p><a href="https://sohrabnia.com">sohrabnia.com</a></p>
+</footer>
+
+<script src="anim-core.js?v=13"></script>
+<script src="concept-full.js?v=13"></script>
+<script src="apex.js?v=13"></script>
+</body>
+</html>
