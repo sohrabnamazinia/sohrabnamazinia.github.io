@@ -1,8 +1,27 @@
 window.ALLPROJECTS = [
  {
   "y": 2026,
+  "t": "APEX: Agentic Workflow Evaluation",
+  "d": "Built with the AXE execution engine and AXEBench benchmark; identifies the weak aspect of 81.9% of the weaknesses it localizes.",
+  "tags": [
+   "Python",
+   "LLM Agents",
+   "Multi-Agent Systems",
+   "Evaluation"
+  ],
+  "cat": "Research & Industry",
+  "priv": true,
+  "url": null,
+  "topics": [
+   "Agentic AI",
+   "LLMs",
+   "Research & Industry"
+  ]
+ },
+ {
+  "y": 2026,
   "t": "ASMR: Agentic Schema Generation for Ship Maintenance Reports",
-  "d": "Modular two-agent framework that discovers compact schemas from historical maintenance reports: a Field Generation Agent extracts semantic concepts via adaptive multi-granularity clustering, and a Structural Optimizer Agent uses RL to select compact, informative, non-redundant fields, nearly doubling schema informativeness.",
+  "d": "Modular two-agent framework that discovers compact schemas from historical maintenance reports: a Field Generation Agent extracts semantic concepts via adaptive multi-granularity clustering, and a Structural Optimizer Agent uses RL to select compact, informative, non-redundant fields, increasing coverage by 3.4× and reducing semantic redundancy by 75%.",
   "tags": [
    "Python",
    "Agentic AI",
@@ -11,8 +30,8 @@ window.ALLPROJECTS = [
    "AI Agents"
   ],
   "cat": "Research & Industry",
-  "priv": true,
-  "url": null,
+  "priv": false,
+  "url": "https://github.com/sohrabnamazinia/Agentic-RL-Guided-Schema-Construction",
   "topics": [
    "Agentic AI",
    "Data Science",
@@ -71,29 +90,10 @@ window.ALLPROJECTS = [
   ],
   "cat": "Research & Industry",
   "priv": false,
-  "url": "https://github.com/sohrabnamazinia",
+  "url": "https://github.com/sohrabnamazinia/LLMs-Humans-Collab-DS-Pipeline",
   "topics": [
    "Agentic AI",
    "Data Science",
-   "LLMs",
-   "Research & Industry"
-  ]
- },
- {
-  "y": 2025,
-  "t": "Agentic Workflow Evaluation (APEX)",
-  "d": "Algorithmic framework for progressively evaluating agentic LLM workflows to identify potential failures.",
-  "tags": [
-   "Python",
-   "LLM Agents",
-   "Multi-Agent Systems",
-   "Evaluation"
-  ],
-  "cat": "Research & Industry",
-  "priv": false,
-  "url": "https://github.com/sohrabnamazinia",
-  "topics": [
-   "Agentic AI",
    "LLMs",
    "Research & Industry"
   ]
@@ -129,7 +129,7 @@ window.ALLPROJECTS = [
   ],
   "cat": "Research & Industry",
   "priv": false,
-  "url": "https://github.com/sohrabnamazinia",
+  "url": "https://github.com/sohrabnamazinia/PromptXplorer-LLM",
   "topics": [
    "Data Science",
    "LLMs",
