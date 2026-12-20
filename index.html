@@ -1136,8 +1136,8 @@ footer h2{font:600 clamp(34px,5vw,56px)/1.06 var(--serif);letter-spacing:-.012em
 <footer id="contact"><h2>Contact</h2><div class="fl" id="fl"></div>
 <p class="copy">&copy; 2026 Sohrab Namazi Nia</p></footer>
 </div></main>
-<script src="/assets/site/data.js?v=1797804189"></script>
-<script src="/assets/site/projects.js?v=1797804189"></script>
+<script src="/assets/site/data.js?v=1797805671"></script>
+<script src="/assets/site/projects.js?v=1797805671"></script>
 <script>
 const S=SITE,$=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
@@ -6106,7 +6106,7 @@ const SOCL={github:'GitHub',linkedin:'LinkedIn',scholar:'Scholar',orcid:'ORCID',
 
 /* hero: a plain name, one short introduction, text links */
 const hd=q('header>div:first-child');
-hd.innerHTML=`<div class="vhero"><img class="vph" src="/images/profile.png" alt="">
+hd.innerHTML=`<div class="vhero"><img class="vph" src="/images/profile-full.jpg" alt="">
  <h1 class="vname"><span>${S.name}</span>${S.pronouns?`<em class="vpron">${S.pronouns}</em>`:''}${VN===3?`<button class="vgi" type="button" aria-label="Galaxy" title="Galaxy">${PLANET}</button>`:''}</h1></div>
  <p class="vintro">I'm a <b>PhD candidate at NJIT</b> working on <b>applied ML</b>. My research bridges <b>agentic AI</b> and <b>data systems</b>.</p>
  <p class="vlinks">${Object.entries(S.links).map(([k,v])=>`<a href="${v}" target="_blank">${SOCL[k]||k}</a>`).join('')}</p>`;
