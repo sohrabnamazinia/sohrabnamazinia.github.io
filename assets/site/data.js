@@ -233,12 +233,12 @@ window.SITE = {
     { k: "Cloud & MLOps", v: ["AWS", "Azure", "GCP", "SageMaker", "Databricks", "LLM Fine-Tuning", "MLflow", "CI/CD"] }
   ],
   awards: [
-    { t: "Graduate Research Assistantships", d: "Merit-based funding for excellence in AI and Data Science · NJIT 2022-2026" },
     { t: "Panasonic Chair Research Grant", d: "Contributions to predictive analytics and intelligent systems · 2024-2025" },
     { t: "Rubric-Based Intelligence & Predictive Analytics Awards", d: "Dual research excellence awards · NJIT 2025" },
     { t: "#1 Best Student of the Year", d: "Computer Engineering Department · IUST 2019-2020", gold: true },
     { t: "Speaker & Poster Presenter", d: "VLDB 2026 & DASHSys @ VLDB · Boston · September 2026" },
-    { t: "Speaker", d: "North East AI Agents Day Workshop · May 2026" }
+    { t: "Speaker", d: "North East AI Agents Day Workshop · May 2026" },
+    { t: "Top 0.4% in Iran's National University Entrance Exam", d: "Among ~350,000 candidates" }
   ],
   teaching: [
     { o: "New Jersey Institute of Technology", items: [
