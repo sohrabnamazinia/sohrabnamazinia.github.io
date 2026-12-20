@@ -1009,16 +1009,13 @@ footer h2{font:600 clamp(34px,5vw,56px)/1.06 var(--serif);letter-spacing:-.012em
 }
 .gwrap{transition:opacity .3s}
 
-.vts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 3px 0}
-.vtt{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#04060b;cursor:zoom-in;box-shadow:0 8px 20px rgba(33,29,24,.18);transition:transform .2s ease}
-.vtt:nth-child(1){transform:rotate(-2deg)}.vtt:nth-child(2){transform:rotate(1.2deg) translateY(3px)}.vtt:nth-child(3){transform:rotate(-1deg)}
-.vtt:hover,.vtt:focus-visible{transform:scale(1.07)}
-.vtt img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.vtv2{display:block;width:100%;padding:0;margin-top:20px;aspect-ratio:16/9;transform:rotate(-1deg);cursor:zoom-in;transition:transform .2s ease}
+.vtv2:hover,.vtv2:focus-visible{transform:rotate(-1deg) scale(1.03)}
 #vlb{position:fixed;inset:0;z-index:9000;background:rgba(8,10,14,.92);display:none;align-items:center;justify-content:center;padding:4vmin 7vmin}
 #vlb.on{display:flex}
-#vlb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#vlb video{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #vlb button{position:absolute;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,24,32,.6);color:#fff;font:400 26px/1 var(--sans);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
-#vlb .vlx{top:18px;right:18px}#vlb .vlp{left:14px;top:50%;margin-top:-22px}#vlb .vln{right:14px;top:50%;margin-top:-22px}
+#vlb .vlx{top:18px;right:18px}
 
 /* the old game's frame, pared down: no weather, ratings or ability tables, one instruction line, one New match button */
 .vx #penWx,.vx .penhead .tm small,.vx #penKeys,.vx #rolePick .ab,.vx #penReset{display:none!important}
@@ -1139,8 +1136,8 @@ footer h2{font:600 clamp(34px,5vw,56px)/1.06 var(--serif);letter-spacing:-.012em
 <footer id="contact"><h2>Contact</h2><div class="fl" id="fl"></div>
 <p class="copy">&copy; 2026 Sohrab Namazi Nia</p></footer>
 </div></main>
-<script src="/assets/site/data.js?v=1797800617"></script>
-<script src="/assets/site/projects.js?v=1797800617"></script>
+<script src="/assets/site/data.js?v=1797804189"></script>
+<script src="/assets/site/projects.js?v=1797804189"></script>
 <script>
 const S=SITE,$=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
@@ -6226,16 +6223,17 @@ if(gx) qa('#creds .cred').forEach(c=>{ const V=c.querySelector('.v'); if(!V) ret
     const t=el(`<aside class="vtz"><p class="vtn vtn-old">${AL}<span>where it started</span>${AD}</p>
       <p class="vtn vtn-new"><span>where it's going</span>${AD}</p>
       <div class="vtv"><video muted loop playsinline preload="none" poster="/assets/site/spenalty-teaser.jpg" disablepictureinpicture tabindex="-1"></video></div>
-      <div class="vts">${[1,2,3].map(n=>`<button class="vtt" type="button" data-n="${n}" aria-label="Enlarge snapshot ${n}"><img loading="lazy" src="/assets/site/spenalty-shot-${n}-s.jpg" alt="Real Madrid v Barcelona in the new version"></button>`).join('')}</div>
+      <button class="vtv vtv2" type="button" aria-label="Play the match clip larger"><video muted loop playsinline preload="none" poster="/assets/site/spenalty-play.jpg" disablepictureinpicture tabindex="-1"></video></button>
       <p class="vtn vtn-cap">LLM + RL powered agentic football<b>link soon!</b></p></aside>`);
-    pan.prepend(t); const v=t.querySelector('video');
-    /* snapshots from inside the new game open large */
-    const lb=el('<div id="vlb" role="dialog" aria-label="Snapshot"><img alt=""><button class="vlx" type="button" aria-label="Close">×</button><button class="vlp" type="button" aria-label="Previous">‹</button><button class="vln" type="button" aria-label="Next">›</button></div>');
-    B.append(lb); let ln=1; const lshow=n=>{ ln=(n+2)%3+1; lb.querySelector('img').src=`/assets/site/spenalty-shot-${ln}.jpg`; lb.classList.add('on'); };
-    t.querySelectorAll('.vtt').forEach(b=>b.onclick=()=>lshow(+b.dataset.n));
-    lb.onclick=e=>{ if(e.target.closest('.vlp')) lshow(ln-1); else if(e.target.closest('.vln')) lshow(ln+1); else if(e.target.tagName!=='IMG') lb.classList.remove('on'); };
-    addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return; if(e.key==='Escape') lb.classList.remove('on'); else if(e.key==='ArrowLeft') lshow(ln-1); else if(e.key==='ArrowRight') lshow(ln+1); });
-    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!v.getAttribute('src')) v.src='/assets/site/spenalty-teaser.mp4'; v.play().catch(()=>{}); } else v.pause(); }),{threshold:.2}).observe(v); } }
+    pan.prepend(t);
+    /* both clips load and play only while on screen; the match clip opens large on click */
+    const SRC=['/assets/site/spenalty-teaser.mp4','/assets/site/spenalty-play.mp4'];
+    t.querySelectorAll('video').forEach((v,i)=>new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!v.getAttribute('src')) v.src=SRC[i]; v.play().catch(()=>{}); } else v.pause(); }),{threshold:.2}).observe(v));
+    const lb=el('<div id="vlb" role="dialog" aria-label="Match clip"><video muted loop playsinline poster="/assets/site/spenalty-play.jpg" disablepictureinpicture></video><button class="vlx" type="button" aria-label="Close">×</button></div>');
+    B.append(lb); const lv=lb.querySelector('video'), lclose=()=>{ lb.classList.remove('on'); lv.pause(); };
+    t.querySelector('.vtv2').onclick=()=>{ if(!lv.getAttribute('src')) lv.src=SRC[1]; lv.currentTime=0; lb.classList.add('on'); lv.play().catch(()=>{}); };
+    lb.onclick=e=>{ if(e.target!==lv) lclose(); };
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&lb.classList.contains('on')) lclose(); }); } }
 let lastHtml='';
 const cyc=root=>{ if(VN===6) root.querySelectorAll('.vdc .tkg').forEach(g=>{ g.classList.add('vcyc'); if(g.firstElementChild) g.firstElementChild.classList.add('cur'); }); };
 if(VN===6) setInterval(()=>qa('.vdc .tkg.vcyc').forEach(g=>{ const im=[...g.children], i=im.findIndex(x=>x.classList.contains('cur')); if(im.length<2) return; if(im[i]) im[i].classList.remove('cur'); im[(i+1)%im.length].classList.add('cur'); }),1700);
