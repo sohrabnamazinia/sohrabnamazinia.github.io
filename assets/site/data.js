@@ -255,7 +255,8 @@ window.SITE = {
     { t: "#1 Best Student of the Year", d: "Computer Engineering Department · IUST 2019", gold: true },
     { t: "Speaker", d: "DASHSys 2026 @ VLDB · Boston · September 2026<br>North East AI Agents Day Workshop · May 2026" },
     { t: "Poster Presenter", d: "VLDB 2026 · Boston · September 2026" },
-    { t: "Top 0.4% in the National University Entrance Exam", d: "Among ~350,000 candidates" }
+    { t: "Top 0.4% in the National University Entrance Exam", d: "Among ~350,000 candidates" },
+    { t: "<img class='awl' src='/images/ucsd_logo.svg' alt='UC San Diego'> Certifications<small class='awc'><a href='https://www.coursera.org/account/accomplishments/certificate/K5KQ8K3WW33B' target='_blank' rel='noopener'>Advanced Algorithms and Complexity</a> · <a href='https://www.coursera.org/account/accomplishments/certificate/T2786P8MSM3T' target='_blank' rel='noopener'>Algorithmic Toolbox</a> · <a href='https://www.coursera.org/account/accomplishments/certificate/SPV8TQMTK22H' target='_blank' rel='noopener'>Algorithms on Graphs</a> · <a href='https://www.coursera.org/account/accomplishments/certificate/F68AWBYCHCE6' target='_blank' rel='noopener'>Algorithms on Strings</a> · <a href='https://www.coursera.org/account/accomplishments/certificate/6JJ7PYB5YYNV' target='_blank' rel='noopener'>Data Structures</a></small>", d: "Sep 2020 · Apr 2020" }
   ],
   teaching: [
     { o: "New Jersey Institute of Technology", items: [
@@ -278,8 +279,6 @@ window.SITE = {
     ]}
   ],
   certs: [
-    "GRE Quantitative: 170/170",
-    "Advanced Algorithms and Complexity, University of California, San Diego (Sep 2020)",
-    "Algorithmic Toolbox · Algorithms on Graphs · Algorithms on Strings · Data Structures, UC San Diego (Apr 2020)"
+    "GRE Quantitative: 170/170"
   ]
 };
