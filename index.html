@@ -1035,11 +1035,15 @@ footer h2{font:600 clamp(34px,5vw,56px)/1.06 var(--serif);letter-spacing:-.012em
  .vtn-old{position:absolute;bottom:100%;right:calc(100% + 56px);margin:0 0 5px;transform:rotate(-2deg);align-items:flex-start}
  .vtn-old .va-l{display:none}.vtn-old .va-d{display:block;margin-top:6px}
 }
-/* UC San Diego certifications row in honours: wordmark + linked course names */
-.vx .aw .awl{height:15px;width:auto;vertical-align:-2px;margin-right:5px}
-.vx .aw .awc{display:block;margin-top:5px;font-size:13.2px;font-weight:400;line-height:1.65;color:var(--mute)}
-.vx .aw .awc a{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.22);text-underline-offset:3px}
-.vx .aw .awc a:hover{color:var(--accent);text-decoration-color:currentColor}
+/* UC San Diego certifications: a third column in the space right of honours on wide screens, under honours otherwise */
+.vx #cf{grid-column:2;margin-top:26px}
+.vx #cf h3{font:600 11.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.vx #cf .awl{display:block;height:17px;width:auto;margin:11px 0 5px}
+.vx #cf .cfr{display:block;padding:9px 0;font:500 14.6px/1.45 var(--sans);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .2s}
+.vx #cf .cfr:last-child{border-bottom:0}
+.vx #cf .cfr:hover{color:var(--accent)}
+@media(min-width:1100px){.v6 #about .g2{position:relative}.v6 #cf{position:absolute;left:calc(100% + 44px);top:0;width:270px;margin:0}}
+@media(max-width:700px){.vx #cf{grid-column:1}}
 </style><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet"></head><body class="vx v6" data-v="6">
 <div class="aur"><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="bl b4"></div></div>
 <div class="grain"></div>
@@ -1141,8 +1145,8 @@ footer h2{font:600 clamp(34px,5vw,56px)/1.06 var(--serif);letter-spacing:-.012em
 <footer id="contact"><h2>Contact</h2><div class="fl" id="fl"></div>
 <p class="copy">&copy; 2026 Sohrab Namazi Nia</p></footer>
 </div></main>
-<script src="/assets/site/data.js?v=1797830430"></script>
-<script src="/assets/site/projects.js?v=1797830430"></script>
+<script src="/assets/site/data.js?v=1798146261"></script>
+<script src="/assets/site/projects.js?v=1798146261"></script>
 <script>
 const S=SITE,$=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
@@ -6155,6 +6159,8 @@ const TABS=[['research','Research',['research','pubs']],['exp','Experience',['ex
  ['work','Projects',['work']],['about','Skills and honours',['about']],['fun',"Let's have fun",['fun']]];
 const ONLY={research:['pub','venue','area'],work:['proj','area']};
 TABS.forEach(([k,,ids])=>ids.forEach(id=>{ const s=document.getElementById(id); if(s) s.dataset.tab=k; }));
+/* UC San Diego certifications: their own column beside honours (links and dates from the CV) */
+{ const g=q('#about .g2'); if(g&&S.ucsd&&S.ucsd.length) g.append(el(`<div id="cf"><h3>Certifications</h3><img class="awl" src="/images/ucsd_logo.svg" alt="UC San Diego">${S.ucsd.map(c=>`<a class="cfr" href="${c.u}" target="_blank" rel="noopener" title="UC San Diego, ${c.w}">${c.n}</a>`).join('')}</div>`)); }
 const tabs=el(`<div class="vtabs">${TABS.map(([k,l])=>`<button type="button" data-k="${k}">${l}</button>`).join('')}</div>`);
 let tab='';
 function setTab(k,quiet){ const T=TABS.find(t=>t[0]===k||t[2].includes(k)); k=T?T[0]:'research'; tab=k; B.dataset.vtab=k;
