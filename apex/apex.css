@@ -30,7 +30,8 @@ h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 .nav { position: sticky; top: 0; z-index: 20; background: rgba(250, 246, 238, 0.86); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .nav.stuck { border-bottom-color: var(--line); }
 .nav-in { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; gap: 28px; }
-.nav-mark { font: 600 20px var(--serif); letter-spacing: 0.06em; color: var(--accent); text-decoration: none; }
+.nav-mark { display: block; }
+.nav-mark svg { display: block; height: 22px; width: auto; }
 .nav-links { display: flex; gap: 24px; margin-left: auto; }
 .nav-links a { font-size: 14.5px; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid transparent; }
 .nav-links a:hover, .nav-links a.on { color: var(--ink); }
@@ -43,7 +44,18 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 /* hero */
 .hero { text-align: center; padding: 72px 0 44px; }
 .venue { display: inline-block; font: 500 13px var(--mono); letter-spacing: 0.2em; color: var(--accent); border: 1px solid var(--accent-2); border-radius: 999px; padding: 6px 16px 6px 18px; }
-.mark { font: 600 clamp(76px, 13vw, 148px)/1 var(--serif); letter-spacing: 0.05em; color: var(--accent); margin: 26px 0 0; padding-left: 0.05em; }
+.mark { margin: 34px 0 22px; }
+.mark svg { display: block; height: clamp(64px, 9.4vw, 106px); width: auto; margin: 0 auto; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the logo's lit path runs once from the root of the tree to the weak unit; apex.js adds .draw and always takes it off again, so the logo ends whole even if the animation never ran */
+@media (prefers-reduced-motion: no-preference) {
+  .mark.draw .lp { stroke-dasharray: 1; animation: lp 1.1s .35s ease-in-out both; }
+  .mark.draw .ln { transform-box: fill-box; transform-origin: center; animation: ln .35s .2s cubic-bezier(.3, 1.6, .6, 1) both; }
+  .mark.draw .n2 { animation-delay: .8s; }
+  .mark.draw .n3 { animation-delay: 1.35s; }
+}
+@keyframes lp { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ln { from { transform: scale(0); } to { transform: none; } }
 .title { font-size: clamp(19px, 2.3vw, 26px); color: var(--muted); margin-top: 14px; text-wrap: balance; }
 .authors { margin-top: 30px; font-size: 18px; font-weight: 500; line-height: 1.7; text-wrap: balance; }
 .authors a, .authors span { white-space: nowrap; }

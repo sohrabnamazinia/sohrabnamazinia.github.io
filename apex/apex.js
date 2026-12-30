@@ -326,6 +326,7 @@
       })(performance.now());
     });
   });
+  requestAnimationFrame(function () { var m = $('.mark'); m.classList.add('draw'); setTimeout(function () { m.classList.remove('draw'); }, 2200); });
   var nav = $('#nav');
   function onScroll() { nav.classList.toggle('stuck', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
