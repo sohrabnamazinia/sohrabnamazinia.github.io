@@ -35,7 +35,7 @@
         /* the title card, which settles into a strip at the top */
         var BIG = P ? { y: 562, m: 150, s: 31, v: 26, af: 28, o: [72, 126, 192, 300] } : { y: 303, m: 96, s: 23, v: 20, af: 20, o: [46, 82, 128, 182] }, STRIP_Y = P ? 104 : 58;
         var gBig = S('g', {}, gMot);
-        T(gBig, 0, 0, 'APEX', { 'class': 'f-serif', 'font-size': BIG.m, 'font-weight': 600, 'text-anchor': 'middle', fill: dark ? C.ink : C.blue, 'letter-spacing': '0.05em' });
+        var logo = A.logo(gBig, 0, P ? -10 : -6, P ? 112 : 72, { ink: dark ? C.ink : C.blue, line: C.b2, weak: C.orange });
         T(gBig, 0, BIG.o[0], 'Adaptive Progressive Examination of Agentic Workflows', { 'class': 'f-sans', 'font-size': BIG.s, 'text-anchor': 'middle', fill: C.muted });
         S('line', { x1: -60, x2: 60, y1: BIG.o[1], y2: BIG.o[1], stroke: C.line, 'stroke-width': 1.5 }, gBig);
         (P ? [AUTHORS.slice(0, 2).join(', ') + ',', AUTHORS.slice(2).join(', ')] : [AUTHORS.join(', ')]).forEach(function (ln, i) {
@@ -404,6 +404,7 @@
             op(gMot, 1 - sg(t, M_END - 0.6, M_END - 0.1));
             var sh = sg(t, SHRINK, SHRINK + 0.9);
             show(gBig, t < SHRINK + 1);
+            logo.lit(sg(t, 0.5, 1.6));
             op(gBig, sg(t, 0.2, 0.9, out) * (1 - sg(t, SHRINK + 0.25, SHRINK + 0.65)));
             gBig.setAttribute('transform', 'translate(' + cx + ',' + lerp(BIG.y, STRIP_Y + 4, sh).toFixed(1) + ') scale(' + lerp(1, 0.3, sh).toFixed(4) + ')');
             op(gStrip, sg(t, SHRINK + 0.6, SHRINK + 1.1, out));

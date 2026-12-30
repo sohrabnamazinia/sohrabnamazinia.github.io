@@ -287,6 +287,23 @@ window.APEX = (function () {
     };
   };
 
+  /* The logo: the A is a rubric tree whose path from the root to the weak unit is lit. (cx, y) is the middle of
+     the baseline and h the cap height; lit(k) lights the path from 0 to 1. */
+  A.logo = function (parent, cx, y, h, c) {
+    var g = A.S('g', {}, parent), k = h / 64;
+    var m = A.S('g', { transform: 'translate(' + (cx - 120.5 * k).toFixed(2) + ',' + (y - h).toFixed(2) + ') scale(' + k.toFixed(4) + ')' }, g);
+    A.S('path', { d: 'M28 5 42 33 54 59.5M14 33 2 59.5', fill: 'none', stroke: c.line, 'stroke-width': 3 }, m);
+    [[42, 33], [2, 59.5], [54, 59.5]].forEach(function (q) { A.S('circle', { cx: q[0], cy: q[1], r: 4.5, fill: c.line }, m); });
+    A.S('path', { d: 'M80 64V2H100a18 18 0 0 1 0 36H80M175 2H141V62H175M141 32H169', fill: 'none', stroke: c.ink, 'stroke-width': 4 }, m);
+    A.S('path', { d: 'M192.5 0h5l46 64h-5zM238.5 0h5l-46 64h-5z', fill: c.ink }, m);
+    var path = A.S('path', { d: 'M28 5 14 33 27 58.5', fill: 'none', stroke: c.weak, 'stroke-width': 5, 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': '1 2' }, m);
+    var dots = [[28, 5, 5, 0], [14, 33, 5, 0.46], [27, 58.5, 6.5, 0.9]].map(function (q) { return { e: A.S('circle', { cx: q[0], cy: q[1], fill: c.weak }, m), r: q[2], at: q[3] }; });
+    return { g: g, lit: function (v) {
+      path.setAttribute('stroke-dashoffset', (1 - v).toFixed(4));
+      dots.forEach(function (d) { d.e.setAttribute('r', (d.r * A.sg(v, d.at, d.at + 0.1, A.out)).toFixed(2)); });
+    } };
+  };
+
   /* Closing card shared by the concepts: the question, the wordmark and the two headline results. */
   A.endCard = function (svg, o) {
     var th = o.th, P = A.P, g = A.S('g', {}, svg), cx = A.W / 2, L;
@@ -308,7 +325,7 @@ window.APEX = (function () {
     var inner = A.S('g', {}, g);
     var hook = o.tag ? A.hook(inner, { a: o.a + 0.5, b: o.b, y: L.hookY, size: L.hookS, fade: false, th: { ink: th.ink, muted: th.muted, green: th.green || '#1E7F4E', red: th.red || '#B8322A' } }) : null;
     var t0 = o.a + (o.tag ? 3.1 : 0.3);
-    var mark = A.T(inner, cx, L.markY, 'APEX', { 'class': 'f-serif', 'font-size': L.markS, 'font-weight': 600, 'text-anchor': 'middle', fill: th.accent, 'letter-spacing': '0.05em' });
+    var logo = A.logo(inner, cx, L.markY - (P ? 10 : 6), P ? 112 : 72, { ink: th.accent, line: th.line2 || '#ADA596', weak: th.weak || '#C2410C' }), mark = logo.g;
     var sub = A.T(inner, cx, L.subY, 'Adaptive Progressive Examination of Agentic Workflows', { 'class': 'f-sans', 'font-size': L.subS, 'text-anchor': 'middle', fill: th.muted });
     var rule = A.S('line', { x1: cx - 60, x2: cx + 60, y1: L.ruleY, y2: L.ruleY, stroke: th.track, 'stroke-width': 1.5 }, inner);
     var DATA = [['NAMES THE WEAK UNIT FIRST', [['APEX', 63.6, 1], ['Strongest baseline', 28.5, 0]]], ['AN LLM AGENT REMOVES THE WEAKNESS', [['With APEX', 68.8, 1], ['Alone', 12.5, 0]]]];
@@ -343,6 +360,7 @@ window.APEX = (function () {
       if (hook) hook(t);
       var k1 = A.sg(t, t0, t0 + 0.8, A.out);
       A.op(mark, k1);
+      logo.lit(A.sg(t, t0 + 0.5, t0 + 1.7));
       mark.setAttribute('transform', 'translate(0,' + ((1 - k1) * 14).toFixed(2) + ')');
       A.op(sub, A.sg(t, t0 + 0.4, t0 + 1.1, A.out));
       A.op(rule, A.sg(t, t0 + 0.7, t0 + 1.3, A.out));
